@@ -96,7 +96,7 @@ Copy those packages to the target board manually and install them by 'dpkg' is a
   sudo dpkg -i glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb
   sudo dpkg -i msr-tools_1.3-2build1_amd64.deb
 ```
-[libpng12-0_1.2.54-1ubuntu1_amd64.deb](../tools/install/libpng12-0_1.2.54-1ubuntu1_amd64.deb)
+[libpng12-0_1.2.54-1ubuntu1_amd64.deb](../tools/xenomai-3.1.tgz)
 
 [glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb](http://archive.ubuntu.com/ubuntu/pool/universe/g/glmark2/)
 
