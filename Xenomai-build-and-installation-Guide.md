@@ -75,15 +75,14 @@ Note: if "latency" program failed to run under root, please close group rt sched
 
   `sysctl -w kernel.sched_rt_runtime_us=-1`
 
-
-The 'glmark2' and 'stressapptest' are usded as background task when xenomai latency testing. You can install 'glmark2' and 'stressapptest' directly if the board is online. 
+The program 'glmark2' and 'stressapptest' are used as background tasks when xenomai latency testing. You can install 'glmark2' and 'stressapptest' directly by 'apt-get' if the board is online. 
 
   ```
   sudo apt-get install glmark2
   sudo apt-get install stressapptest
   ```
 
-Copy those packages to the target board manually and install them by 'dpkg' is also a valid option to install 'glmark2'，'stressapptest' and 'latency'.
+Copy those below packages to the target board manually and install them by 'dpkg' is also a valid option to install the program 'glmark2'，'stressapptest' and 'latency'.
 
 [xenomai-3.1.tgz](tools/xenomai-3.1.tgz)  
 [libpng12-0_1.2.54-1ubuntu1_amd64.deb](tools/install/libpng12-0_1.2.54-1ubuntu1_amd64.deb)  
@@ -91,7 +90,7 @@ Copy those packages to the target board manually and install them by 'dpkg' is a
 [glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb](tools/install/glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb)  
 [msr-tools_1.3-2build1_amd64.deb](tools/install/msr-tools_1.3-2build1_amd64.deb)
 
-```
+  ```
   sudo cp xenomai-3.1.tgz /opt
   sudo tar xvf xenomai-3.1
 
@@ -99,20 +98,22 @@ Copy those packages to the target board manually and install them by 'dpkg' is a
   sudo dpkg -i glmark2-data_2014.03+git20150611.fa71af2d-0ubuntu2_all.deb
   sudo dpkg -i glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb
   sudo dpkg -i msr-tools_1.3-2build1_amd64.deb
-```
+  ```
 
 ## 7. Testing Run
-Download those script files and copy to '/opt/' folder then make them executable using 'chmod +x'.
-    
+Download those below script files and copy them to '/opt/' folder.
+
   [run_glmark2.sh](tools/run_glmark2.sh)  [run_latency.sh](tools/run_latency.sh)
   [run_stressapptest.sh](tools/run_stressapptest.sh)  [stressapptest](tools/stressapptest)
   [turnoff_rt-group-sched.sh](tools/turnoff_rt-group-sched.sh)
 
+Make them executable using 'chmod +x'.
+
 `chmod +x run_glmark2.sh run_latency.sh run_stressapptest.sh stressapptest turnoff_rt-group-sched.sh`
 
-Update the value of 'mem_size' in 'run_stressapptest.sh' to 50% of memory size on your board.
-Open a new teminal, ./run_glmark2.sh
-Open a new teminal, ./run_stressapptest.sh
-Open a new teminal,  sudo ./run_latency.sh
-If meet error(operation not permitted),  sudo ./turnoff_rt-group-sched.sh  then sudo ./run_latency.sh
+Update the value of 'mem_size' in 'run_stressapptest.sh' to 50% of memory size on your board.  
+Open a new teminal, ./run_glmark2.sh  
+Open a new teminal, ./run_stressapptest.sh  
+Open a new teminal,  sudo ./run_latency.sh  
+If meet error(operation not permitted),  sudo ./turnoff_rt-group-sched.sh  then sudo ./run_latency.sh  
 
