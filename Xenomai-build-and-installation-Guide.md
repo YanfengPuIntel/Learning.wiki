@@ -24,7 +24,7 @@ Source code download and package building depend on the following tools and libr
   ```
 
 ## 3. SourceCode Download
-Get the source code from the github.
+Get the xenomai source code from the github.
   [https://github.com/intel/linux-stable-xenomai](https://github.com/intel/linux-stable-xenomai)
   
   ```
@@ -42,15 +42,15 @@ Create the 'out' directory to save the temporary build result, then start the bu
   make O=../out oldconfig
   make bindeb-pkg O=../out KDEB_PKGVERSION=3.1 -j$(nproc --all)
   ```
-If the build is successful, those below files will be generated in '../' directory.
+If the build is successful, those below files will be generated under '../' directory.
 
 ![build](../images/build.jpg)
 
 ## 5. Kernal Install
-Install those new kernal packages and add dedicated value of kernal command line to GRUB_CMDLINE_LINUX="" in '/etc/default/grub' file, then update the grub configuration and reboot the system.
+Install those new kernel packages in the target board. Add the dedicated value of kernel command line to GRUB_CMDLINE_LINUX="" in '/etc/default/grub' file. Then update the grub configuration and reboot the system.
 <details>
   <summary>dedicated comand line value</summary>
-i915.enable_rc6=0 i915.enable_dc=0 i915.disable_power_well=0 i915.enable_execlists=0 i915.powersave=0 processor.max_cstate=0 intel.max_cstate=0 processor_idle.max_cstate=0 intel_idle.max_cstate=0 clocksource=tsc tsc=reliable nmi_watchdog=0 nosoftlockup intel_pstate=disable idle=poll noht nosmap mce=ignore_mce nohalt acpi_irq_nobalance noirqbalance vt.handoff=7 rcu_nocbs=1 rcu_nocb_poll nohz_full=1 isolcpus=1 irqaffinity=0 xenomai.allowed_group=1234
+"i915.enable_rc6=0 i915.enable_dc=0 i915.disable_power_well=0 i915.enable_execlists=0 i915.powersave=0 processor.max_cstate=0 intel.max_cstate=0 processor_idle.max_cstate=0 intel_idle.max_cstate=0 clocksource=tsc tsc=reliable nmi_watchdog=0 nosoftlockup intel_pstate=disable idle=poll noht nosmap mce=ignore_mce nohalt acpi_irq_nobalance noirqbalance vt.handoff=7 rcu_nocbs=1 rcu_nocb_poll nohz_full=1 isolcpus=1 irqaffinity=0 xenomai.allowed_group=1234"
 </details>
 
   ```
@@ -63,9 +63,48 @@ i915.enable_rc6=0 i915.enable_dc=0 i915.disable_power_well=0 i915.enable_execlis
   ```
 
 ## 6. Tools Install
-Using 'glmark2' as a background task when testing the latency.
+Download 'xenomai-3.1.tar.bz2' package from xenomai.org and install it with the below steps. The program 'latency' will be generated in '/opt/xenomai-3.1/bin' folder and used to evaluate the xenomai latency.
 
-  `sudo apt-get install glmark2`
+  ```
+  wget https://xenomai.org/downloads/xenomai/stable/xenomai-3.1.tar.bz2
+  tar xvf xenomai-3.1.tar.bz2 
+  cd xenomai-3.1
+  ./configure –prefix=/opt/xenomai-3.1 --with-core=cobalt  --enable-smp  --enable-pshared 
+  sudo make install
+  sudo /opt/xenomai-3.1/bin/latency   ### successfully run means installation good!
+  ```
+Note: if "latency" program failed to run under root, please close group rt schedule policy use:
+
+  `sysctl -w kernel.sched_rt_runtime_us=-1`
+
+
+The 'glmark2' and 'stressapptest' are usded as background task when xenomai latency testing. You can install 'glmark2' and 'stressapptest' directly if the board is online. 
+
+  ```
+  sudo apt-get install glmark2
+  sudo apt-get install stressapptest
+  ```
+
+Copy those packages to the target board manually and install them by 'dpkg' is also a valid option.
+
+```
+  sudo cp xenomai-3.1.tgz /opt
+  sudo tar xvf xenomai-3.1
+
+  sudo dpkg -i libpng12-0_1.2.54-1ubuntu1_amd64.deb
+  sudo dpkg -i glmark2-data_2014.03+git20150611.fa71af2d-0ubuntu2_all.deb
+  sudo dpkg -i glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb
+  sudo dpkg -i msr-tools_1.3-2build1_amd64.deb
+```
+[libpng12-0_1.2.54-1ubuntu1_amd64.deb](../tools/install/libpng12-0_1.2.54-1ubuntu1_amd64.deb)
+
+[glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb](http://archive.ubuntu.com/ubuntu/pool/universe/g/glmark2/)
+
+[glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb](http://archive.ubuntu.com/ubuntu/pool/universe/g/glmark2/)
+
+[msr-tools_1.3-2build1_amd64.deb](https://ubuntu.pkgs.org/18.04/ubuntu-main-amd64/msr-tools_1.3-2build1_amd64.deb.html)
+
+[stressapptest](http://manpages.ubuntu.com/manpages/bionic/man1/stressapptest.1.html)
 
 ## 7. Testing Run
 
