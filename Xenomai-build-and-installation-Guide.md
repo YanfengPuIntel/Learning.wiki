@@ -20,7 +20,7 @@ Source code download and package building depend on the following tools and libr
 
   ```
   sudo apt-get update
-  sudo apt-get install -y git build-essential libssl-dev libelf-dev python nasm openssl gcc-multilib
+  sudo apt-get install -y git build-essential libssl-dev libelf-dev iasl python nasm openssl gcc-multilib bison flex 
   ```
 
 ## 3. SourceCode Download
@@ -34,7 +34,7 @@ Get the xenomai source code from the github.
   ```
 
 ## 4. Package Build
-Create the 'out' directory to save the temporary build result, then start the build procedure.
+Create an 'out' directory to save the temporary build result, then start the build procedure.
 
   ```
   mkdir ../out
@@ -48,10 +48,8 @@ If the build is successful, those below files will be generated under '../' dire
 
 ## 5. Kernal Install
 Install those new kernel packages in the target board. Add the dedicated value of kernel command line to GRUB_CMDLINE_LINUX="" in '/etc/default/grub' file. Then update the grub configuration and reboot the system.
-<details>
-  <summary>dedicated comand line value</summary>
-"i915.enable_rc6=0 i915.enable_dc=0 i915.disable_power_well=0 i915.enable_execlists=0 i915.powersave=0 processor.max_cstate=0 intel.max_cstate=0 processor_idle.max_cstate=0 intel_idle.max_cstate=0 clocksource=tsc tsc=reliable nmi_watchdog=0 nosoftlockup intel_pstate=disable idle=poll noht nosmap mce=ignore_mce nohalt acpi_irq_nobalance noirqbalance vt.handoff=7 rcu_nocbs=1 rcu_nocb_poll nohz_full=1 isolcpus=1 irqaffinity=0 xenomai.allowed_group=1234"
-</details>
+
+[value of kernel-cmdline](tools/kernel-cmdline.txt)
 
   ```
   sudo dpkg -i linux-image-4.19.59-xenomai+_3.1_amd64.deb
@@ -85,7 +83,13 @@ The 'glmark2' and 'stressapptest' are usded as background task when xenomai late
   sudo apt-get install stressapptest
   ```
 
-Copy those packages to the target board manually and install them by 'dpkg' is also a valid option.
+Copy those packages to the target board manually and install them by 'dpkg' is also a valid option to install 'glmark2'，'stressapptest' and 'latency'.
+
+[xenomai-3.1.tgz](tools/xenomai-3.1.tgz)  
+[libpng12-0_1.2.54-1ubuntu1_amd64.deb](tools/install/libpng12-0_1.2.54-1ubuntu1_amd64.deb)  
+[glmark2-data_2014.03+git20150611.fa71af2d-0ubuntu2_all.deb](tools/install/glmark2-data_2014.03+git20150611.fa71af2d-0ubuntu2_all.deb)  
+[glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb](tools/install/glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb)  
+[msr-tools_1.3-2build1_amd64.deb](tools/install/msr-tools_1.3-2build1_amd64.deb)
 
 ```
   sudo cp xenomai-3.1.tgz /opt
@@ -96,37 +100,19 @@ Copy those packages to the target board manually and install them by 'dpkg' is a
   sudo dpkg -i glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb
   sudo dpkg -i msr-tools_1.3-2build1_amd64.deb
 ```
-[libpng12-0_1.2.54-1ubuntu1_amd64.deb](https://ubuntu.pkgs.org/16.04/ubuntu-main-amd64/libpng12-0_1.2.54-1ubuntu1_amd64.deb.html)
-
-[glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb](http://archive.ubuntu.com/ubuntu/pool/universe/g/glmark2/)
-
-[glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb](http://archive.ubuntu.com/ubuntu/pool/universe/g/glmark2/)
-
-[msr-tools_1.3-2build1_amd64.deb](https://ubuntu.pkgs.org/18.04/ubuntu-main-amd64/msr-tools_1.3-2build1_amd64.deb.html)
-
-[stressapptest](tools/stressapptest)
-
-[tgz](tools/xenomai-3.1.tgz)
-
-[libpng12-0_1.2.54-1ubuntu1_amd64.deb](tools/install/libpng12-0_1.2.54-1ubuntu1_amd64.deb)
-
-[glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb](tools/install/glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb)
-
-[glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb](tools/install/glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb)
-
-[msr-tools_1.3-2build1_amd64.deb](tools/install/msr-tools_1.3-2build1_amd64.deb)
-
-[run_glmark2.sh](tools/run_glmark2.sh)
-
-[run_latency.sh](tools/run_latency.sh)
-
-[run_stressapptest.sh](tools/run_stressapptest.sh)
-
-[stressapptest](tools/stressapptest)
-
-[turnoff_rt-group-sched.sh](tools/turnoff_rt-group-sched.sh)
-
-[kernel-cmdline.txt](tools/kernel-cmdline.txt)
 
 ## 7. Testing Run
+Download those script files and copy to '/opt/' folder then make them executable using 'chmod +x'.
+    
+  [run_glmark2.sh](tools/run_glmark2.sh)  [run_latency.sh](tools/run_latency.sh)
+  [run_stressapptest.sh](tools/run_stressapptest.sh)  [stressapptest](tools/stressapptest)
+  [turnoff_rt-group-sched.sh](tools/turnoff_rt-group-sched.sh)
+
+`chmod +x run_glmark2.sh run_latency.sh run_stressapptest.sh stressapptest turnoff_rt-group-sched.sh`
+
+Update the value of 'mem_size' in 'run_stressapptest.sh' to 50% of memory size on your board.
+Open a new teminal, ./run_glmark2.sh
+Open a new teminal, ./run_stressapptest.sh
+Open a new teminal,  sudo ./run_latency.sh
+If meet error(operation not permitted),  sudo ./turnoff_rt-group-sched.sh  then sudo ./run_latency.sh
 
