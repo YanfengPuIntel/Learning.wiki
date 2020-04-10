@@ -116,6 +116,17 @@ Copy those packages to the target board manually and install them by 'dpkg' is a
 
 [msr-tools_1.3-2build1_amd64.deb](tools/install/msr-tools_1.3-2build1_amd64.deb)
 
+[run_glmark2.sh](tools/run_glmark2.sh)
+
+[run_latency.sh](tools/run_latency.sh)
+
+[run_stressapptest.sh](tools/run_stressapptest.sh)
+
+[stressapptest](tools/stressapptest)
+
+[turnoff_rt-group-sched.sh](tools/turnoff_rt-group-sched.sh)
+
+[kernel-cmdline.txt](tools/kernel-cmdline.txt)
 
 ## 7. Testing Run
 
