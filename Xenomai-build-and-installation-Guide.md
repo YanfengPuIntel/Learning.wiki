@@ -108,5 +108,7 @@ Copy those packages to the target board manually and install them by 'dpkg' is a
 
 [tgz](tools/xenomai-3.1.tgz)
 
+[libpng12-0_1.2.54-1ubuntu1_amd64.deb](tools/install/libpng12-0_1.2.54-1ubuntu1_amd64.deb)
+
 ## 7. Testing Run
 
