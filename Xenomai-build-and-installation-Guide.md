@@ -104,7 +104,7 @@ Copy those packages to the target board manually and install them by 'dpkg' is a
 
 [msr-tools_1.3-2build1_amd64.deb](https://ubuntu.pkgs.org/18.04/ubuntu-main-amd64/msr-tools_1.3-2build1_amd64.deb.html)
 
-[stressapptest](../tools/stressapptest)
+[stressapptest](tools/stressapptest)
 
 ## 7. Testing Run
 
