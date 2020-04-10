@@ -6,3 +6,5 @@
 
 ![图片代替文字](https://www.baidu.com/img/bd_logo1.png)  //原图显示
 
+
+![图片代替文字](https://www.baidu.com/img/bd_logo1.png=80) //设置高宽
