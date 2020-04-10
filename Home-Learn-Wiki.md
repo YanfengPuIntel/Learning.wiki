@@ -53,6 +53,7 @@ next
 
 [pic](images/t1.jpg)
 
+![pic3](https://raw.githubusercontent.com/wiki/YanfengPuIntel/Learning/images/t1.jpg)
 
 [Installation](https://github.com/onevcat/Kingfisher/wiki/Installation-Guide) - [Cheat Sheet](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet) - [FAQ](https://github.com/onevcat/Kingfisher/wiki/FAQ) - [API Reference](http://onevcat.github.io/Kingfisher/)
 
