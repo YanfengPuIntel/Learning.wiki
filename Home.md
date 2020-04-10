@@ -41,13 +41,15 @@ code2 \
 code3 \
 
 ```
-\begin{table}[]
-\begin{tabular}{lllll}
- &  &  &  &  \\
- &  &  &  &  \\
- &  &  &  &  \\
- &  &  &  & 
-\end{tabular}
-\end{table}
+
+
+<details>
+  <summary> build step </summary>
+  step1 \
+  step2 \
+</details>
+
+next
+
 
 
