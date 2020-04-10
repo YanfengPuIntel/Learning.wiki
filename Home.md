@@ -41,7 +41,6 @@ code2 \
 code3 \
 
 ```
-
 \begin{table}[]
 \begin{tabular}{lllll}
  &  &  &  &  \\
