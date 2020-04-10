@@ -106,5 +106,7 @@ Copy those packages to the target board manually and install them by 'dpkg' is a
 
 [stressapptest](tools/stressapptest)
 
+[tgz](tools/xenomai-3.1.tgz)
+
 ## 7. Testing Run
 
